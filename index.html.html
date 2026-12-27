@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>FIT QUEST - トレーニング記録</title>
+<style>
+:root{--bg:#090e1b;--panel:#121a2c;--panel2:#18233a;--line:#26344e;--text:#f4f7ff;--muted:#9ba9c2;--blue:#6da8ff;--cyan:#63e0d0;--purple:#a58bff;--orange:#ffbd72}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1b3156 0,transparent 40%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;padding-bottom:92px}
+header{padding:24px 20px 12px;max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;letter-spacing:2px;font-size:19px}.logo span{color:var(--cyan)}.date{font-size:12px;color:var(--muted)}
+main{max-width:760px;margin:auto;padding:0 16px}.welcome{padding:14px 4px 20px}.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:2px;font-weight:800}.welcome h1{font-size:27px;line-height:1.35;margin:8px 0}.welcome p{margin:0;color:var(--muted);font-size:13px}
+.hero{background:linear-gradient(125deg,#203e68,#182844 60%,#26305a);border:1px solid #39547a;border-radius:22px;padding:20px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:#6da8ff20;right:-55px;top:-65px}.hero-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.hero h2{font-size:17px;margin:0}.pill{font-size:11px;padding:6px 10px;border-radius:30px;background:#ffffff18;color:#dceaff}.hero-stats{display:flex;gap:24px;margin-top:22px;position:relative;z-index:1}.hero-stat strong{font-size:28px;display:block}.hero-stat small{font-size:11px;color:#c2d2ea}.progress{height:7px;background:#ffffff20;border-radius:9px;margin-top:16px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));width:0%;border-radius:9px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:25px 2px 12px}.section-head h2{font-size:17px;margin:0}.section-head small{color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.tile .ico{font-size:23px}.tile strong{display:block;font-size:14px;margin-top:10px}.tile small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.card{margin-bottom:11px}.card-title{font-weight:800;font-size:14px}.muted{color:var(--muted);font-size:12px}.suggestion{display:flex;gap:12px;align-items:center}.suggestion .emoji{width:45px;height:45px;border-radius:13px;background:#263958;display:grid;place-items:center;font-size:23px}.suggestion strong{display:block;font-size:14px}.suggestion p{margin:4px 0 0;color:var(--muted);font-size:11px}
+button{border:0;cursor:pointer;font:inherit}.primary{background:linear-gradient(100deg,#5f9cff,#7b8dff);color:white;padding:12px 16px;border-radius:12px;font-weight:800;width:100%;margin-top:13px}.secondary{background:#233653;color:#dceaff;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0e1627ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}nav button{background:none;color:var(--muted);font-size:10px;flex:1;max-width:150px;padding:5px}nav button b{display:block;font-size:20px;margin-bottom:3px}nav button.active{color:var(--cyan)}
+.page{display:none}.page.active{display:block}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}input,select{width:100%;background:#0b1322;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:11px;font-size:15px;outline:none}input:focus,select:focus{border-color:var(--blue)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.listrow{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.listrow:last-child{border:0}.tag{font-size:10px;color:var(--cyan);background:#1c3b42;padding:4px 8px;border-radius:20px}
+.empty{text-align:center;color:var(--muted);padding:24px 8px;font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.statbox{background:var(--panel2);padding:15px;border-radius:14px}.statbox strong{font-size:23px;display:block}.statbox span{font-size:11px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#e7fff9;color:#0b2830;padding:10px 16px;border-radius:30px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}.welcome h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="logo">FIT <span>QUEST</span></div><div class="date" id="today"></div></header>
+<main>
+<section class="page active" id="home">
+ <div class="welcome"><div class="eyebrow">YOUR TRAINING JOURNEY</div><h1>今日も一歩、<br>理想の自分へ。</h1><p>記録を積み重ねて、トレーニングを習慣にしよう。</p></div>
+ <div class="hero"><div class="hero-top"><h2>今週のトレーニング</h2><span class="pill">WEEKLY REPORT</span></div><div class="hero-stats"><div class="hero-stat"><strong id="weekCount">0</strong><small>トレーニング回数</small></div><div class="hero-stat"><strong id="streak">0<span style="font-size:13px"> 日</span></strong><small>連続記録</small></div><div class="hero-stat"><strong id="totalCount">0</strong><small>総記録数</small></div></div><div class="progress"><i id="weekBar"></i></div></div>
+ <div class="section-head"><h2>クイック記録</h2><small>すぐに記録を追加</small></div>
+ <div class="grid">
+  <button class="tile" onclick="showPage('strength')"><div class="ico">🏋️</div><strong>筋トレを記録</strong><small>種目・重量・回数・セット</small></button>
+  <button class="tile" onclick="showPage('running')"><div class="ico">🏃</div><strong>ランニングを記録</strong><small>距離・時間を記録</small></button>
+  <button class="tile" onclick="showPage('history')"><div class="ico">📅</div><strong>記録を見る</strong><small>過去のトレーニング</small></button>
+  <button class="tile" onclick="showPage('stats')"><div class="ico">📊</div><strong>実績・統計</strong><small>継続状況をチェック</small></button>
+ </div>
+ <div class="section-head"><h2>今日のおすすめ</h2><small>メニュー提案</small></div>
+ <div class="card"><div class="suggestion"><div class="emoji" id="recEmoji">💪</div><div><strong id="recTitle">全身バランストレーニング</strong><p id="recText">無理のない範囲で、全身を動かそう。</p></div></div><button class="primary" onclick="showPage('plans')">おすすめメニューを見る</button></div>
+ <div class="section-head"><h2>最近の記録</h2><small>最新3件</small></div><div class="card" id="recent"></div>
+</section>
+<section class="page" id="strength">
+ <div class="welcome"><div class="eyebrow">STRENGTH LOG</div><h1>筋トレを記録</h1><p>種目やセット数を入力して保存しよう。</p></div>
+ <div class="card">
+ <label>トレーニング種目</label><select id="exercise"><option>ベンチプレス</option><option>スクワット</option><option>デッドリフト</option><option>腕立て伏せ</option><option>懸垂</option><option>ダンベルカール</option><option>ショルダープレス</option><option>腹筋</option><option>レッグプレス</option><option>その他</option></select>
+ <div class="formgrid"><div><label>重量（kg）</label><input id="weight" type="number" min="0" step="0.5" placeholder="例：20"></div><div><label>回数（1セット）</label><input id="reps" type="number" min="1" placeholder="例：10"></div><div><label>セット数</label><input id="sets" type="number" min="1" placeholder="例：3" value="3"></div><div><label>トレーニング時間（分）</label><input id="duration" type="number" min="0" placeholder="例：30"></div></div>
+ <label>メモ（任意）</label><input id="strengthNote" placeholder="調子や気づいたことなど"><button class="primary" onclick="saveStrength()">筋トレ記録を保存</button>
+ </div>
+</section>
+<section class="page" id="running">
+ <div class="welcome"><div class="eyebrow">RUNNING LOG</div><h1>ランニングを記録</h1><p>走った距離と時間を残そう。</p></div>
+ <div class="card"><label>走行距離（km）</label><input id="distance" type="number" min="0" step="0.1" placeholder="例：3.5"><label>時間（分）</label><input id="runTime" type="number" min="1" placeholder="例：25"><label>メモ（任意）</label><input id="runNote" placeholder="コースや感想など"><button class="primary" onclick="saveRun()">ランニング記録を保存</button></div>
+</section>
+<section class="page" id="history">
+ <div class="welcome"><div class="eyebrow">YOUR HISTORY</div><h1>トレーニング履歴</h1><p>これまでの積み重ねを確認しよう。</p></div>
+ <div class="card"><div id="historyList"></div></div>
+</section>
+<section class="page" id="stats">
+ <div class="welcome"><div class="eyebrow">YOUR PROGRESS</div><h1>実績・統計</h1><p>続けてきた記録を数字でチェック。</p></div>
+ <div class="statgrid"><div class="statbox"><strong id="sTotal">0</strong><span>総トレーニング回数</span></div><div class="statbox"><strong id="sRun">0 km</strong><span>ランニング総距離</span></div><div class="statbox"><strong id="sMinutes">0 分</strong><span>記録した運動時間</span></div><div class="statbox"><strong id="sStreak">0 日</strong><span>連続トレーニング日数</span></div></div>
+ <div class="section-head"><h2>今週の目標</h2></div><div class="card"><label>週の目標回数</label><select id="goal" onchange="saveGoal()"><option value="2">週2回</option><option value="3" selected>週3回</option><option value="4">週4回</option><option value="5">週5回</option><option value="6">週6回</option><option value="7">毎日</option></select><p class="muted" id="goalText"></p></div>
+</section>
+<section class="page" id="plans">
+ <div class="welcome"><div class="eyebrow">WORKOUT IDEAS</div><h1>おすすめメニュー</h1><p>その日の気分や目的に合わせて選ぼう。体調に合わせて休憩も取ってね。</p></div>
+ <div class="card"><div class="suggestion"><div class="emoji">💪</div><div><strong>全身バランス</strong><p>全身をまんべんなく動かしたい日</p></div></div><div class="listrow"><span>スクワット</span><span>無理のない回数 × 2セット</span></div><div class="listrow"><span>腕立て伏せ</span><span>できる範囲 × 2セット</span></div><div class="listrow"><span>プランク</span><span>20秒程度 × 2セット</span></div></div>
+ <div class="card"><div class="suggestion"><div class="emoji">🦵</div><div><strong>下半身メニュー</strong><p>脚まわりを動かしたい日</p></div></div><div class="listrow"><span>スクワット</span><span>無理のない回数 × 2セット</span></div><div class="listrow"><span>ランジ</span><span>左右それぞれ × 2セット</span></div><div class="listrow"><span>軽いウォーキング</span><span>5〜10分</span></div></div>
+ <div class="card"><div class="suggestion"><div class="emoji">🏃</div><div><strong>有酸素メニュー</strong><p>気分転換に体を動かしたい日</p></div></div><div class="listrow"><span>ウォーキング</span><span>5分</span></div><div class="listrow"><span>ゆっくりランニング</span><span>体調に合わせて</span></div><div class="listrow"><span>クールダウン</span><span>5分</span></div></div>
+</section>
+</main>
+<nav><button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>ホーム</button><button data-page="strength" onclick="showPage('strength')"><b>＋</b>筋トレ</button><button data-page="running" onclick="showPage('running')"><b>🏃</b>ランニング</button><button data-page="history" onclick="showPage('history')"><b>▤</b>履歴</button><button data-page="stats" onclick="showPage('stats')"><b>◷</b>統計</button></nav>
+<div class="toast" id="toast">保存しました！</div>
+<script>
+const KEY='fitQuestRecordsV2';
+let records=[];try{records=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){records=[]}
+let goal=Number(localStorage.getItem('fitQuestGoal')||3);
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+$('today').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
+$('goal').value=String(goal);
+function persist(){localStorage.setItem(KEY,JSON.stringify(records));render()}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='history'||p==='stats'||p==='home')render();window.scrollTo(0,0)}
+function saveStrength(){let exercise=$('exercise').value,reps=Number($('reps').value),sets=Number($('sets').value),weight=Number($('weight').value||0),duration=Number($('duration').value||0);if(!reps||!sets){toast('回数とセット数を入力してね');return}records.unshift({id:Date.now(),type:'筋トレ',name:exercise,reps,sets,weight,duration,note:$('strengthNote').value,date:today()});$('reps').value='';$('weight').value='';$('duration').value='';$('strengthNote').value='';persist();toast('筋トレを保存しました！');showPage('home')}
+function saveRun(){let distance=Number($('distance').value),duration=Number($('runTime').value);if(!distance||!duration){toast('距離と時間を入力してね');return}records.unshift({id:Date.now(),type:'ランニング',name:'ランニング',distance,duration,note:$('runNote').value,date:today()});$('distance').value='';$('runTime').value='';$('runNote').value='';persist();toast('ランニングを保存しました！');showPage('home')}
+function streak(){let days=[...new Set(records.map(r=>r.date))].sort().reverse();if(!days.length)return 0;let count=0,d=new Date(today());if(days[0]!==today()){let y=new Date(d);y.setDate(y.getDate()-1);if(days[0]!==y.toISOString().slice(0,10))return 0;d=y}for(let x of days){if(x===d.toISOString().slice(0,10)){count++;d.setDate(d.getDate()-1)}else break}return count}
+function render(){let now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));monday.setHours(0,0,0,0);let week=records.filter(r=>new Date(r.date+'T00:00:00')>=monday);$('weekCount').textContent=week.length;$('streak').innerHTML=streak()+'<span style="font-size:13px"> 日</span>';$('totalCount').textContent=records.length;$('weekBar').style.width=Math.min(100,week.length/goal*100)+'%';$('goalText').textContent=`今週は ${week.length} / ${goal} 回記録しています。`;
+let list=records.slice(0,3);$('recent').innerHTML=list.length?list.map(rowHTML).join(''):'<div class="empty">まだ記録がありません。最初のトレーニングを記録しよう！</div>';
+$('historyList').innerHTML=records.length?records.map(rowHTML).join(''):'<div class="empty">記録はまだありません。</div>';
+$('sTotal').textContent=records.length;$('sRun').textContent=records.filter(r=>r.type==='ランニング').reduce((a,r)=>a+(r.distance||0),0).toFixed(1)+' km';$('sMinutes').textContent=records.reduce((a,r)=>a+(r.duration||0),0)+' 分';$('sStreak').textContent=streak()+' 日';
+let day=now.getDay();$('recEmoji').textContent=['🌿','💪','🦵','🏃','💪','🧘','🌟'][day];$('recTitle').textContent=['リカバリー・軽い運動','上半身メニュー','下半身メニュー','有酸素メニュー','全身バランスメニュー','軽めの運動','自由に選ぶ日'][day];$('recText').textContent=['疲れがある日は休息も大切。軽く体を動かすのもおすすめ。','腕立て伏せなど、上半身を無理なく動かそう。','スクワットなどで脚を動かそう。','ウォーキングや軽いランニングで気分転換。','全身をバランスよく動かそう。','ストレッチや散歩など、軽めに整えよう。','体調に合わせて好きなメニューを選ぼう。'][day]}
+function rowHTML(r){let detail=r.type==='筋トレ'?`${r.weight? r.weight+'kg ・ ':''}${r.reps}回 × ${r.sets}セット`:`${r.distance} km ・ ${r.duration}分`;return `<div class="listrow"><div><strong>${r.type==='筋トレ'?'🏋️':'🏃'} ${esc(r.name)}</strong><div class="muted">${r.date} ・ ${detail}${r.note?' ・ '+esc(r.note):''}</div></div><span class="tag">${r.type}</span></div>`}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveGoal(){goal=Number($('goal').value);localStorage.setItem('fitQuestGoal',goal);render()}
+render();
+</script>
+</body>
+</html>
